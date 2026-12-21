@@ -36,7 +36,7 @@ class CategoryTabBar extends StatelessWidget implements PreferredSizeWidget {
           ),
       ],
       unselectedLabelColor: context.colors.onSurfaceVariant,
-      unselectedLabelStyle: context.text.titleMedium?.copyWith(fontWeight: FontWeight.w500),
+      unselectedLabelStyle: context.text.titleMedium,
     ),
   );
 }
