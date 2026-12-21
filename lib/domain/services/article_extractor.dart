@@ -10,10 +10,7 @@ abstract final class ArticleExtractor {
 
   static final RegExp _junkLine = RegExp(r'^(the post .* appeared first on|continue reading|read more|read the full|this article originally appeared|advertisement|related:|sign up for|subscribe to)', caseSensitive: false);
   static final RegExp _keepHint = RegExp(r'article|body|content|entry|main|post|story|text', caseSensitive: false);
-  static final RegExp _noiseHint = RegExp(
-    r'\bads?\b|advert|author|banner|breadcrumb|byline|caption|comment|cookie|disclaimer|footer|gallery|menu|modal|more-|nav|newsletter|outbrain|popup|promo|recirc|recommend|related|share|sidebar|signup|social|sponsor|subscribe|tags|taboola|toolbar|trending|widget',
-    caseSensitive: false,
-  );
+  static final RegExp _noiseHint = RegExp(r'\bads?\b|advert|author|banner|breadcrumb|byline|caption|comment|cookie|disclaimer|footer|gallery|menu|modal|more-|nav|newsletter|outbrain|popup|promo|recirc|recommend|related|share|sidebar|signup|social|sponsor|subscribe|tags|taboola|toolbar|trending|widget', caseSensitive: false,);
   static final RegExp _whitespace = RegExp(r'\s+');
 
   static List<ArticleBlock> extract(String html) {
