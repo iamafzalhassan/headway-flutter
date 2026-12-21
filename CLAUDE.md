@@ -136,6 +136,11 @@ Tool side effects to undo after running them:
 - **Nothing shifts after load.** A control that appears only once data arrives
   keeps its space from the first frame (`Visibility` with `maintainSize`, not
   interactive while hidden), as "Mark all read" does.
+- **Stale feeds load behind a skeleton.** When the last refresh is older than
+  `FeedCatalog.refreshInterval`, opening or resuming the app shows skeletons
+  until the fresh stories arrive; cached stories never swap silently under the
+  owner. Pull-to-refresh keeps the list on screen. The page-details fill
+  afterwards updates rows in place without a skeleton.
 - **Single-line text never wraps.** Set `maxLines` with `TextOverflow.ellipsis`
   on every headline, source name and label, so a long value never pushes a row
   out of alignment.
@@ -190,6 +195,8 @@ Editorial, after the "Meridiano" news concept: quiet, typographic, image-led.
 - Category tabs are text with a small red unread count after the name and a
   short red underline on the selected one. Under the tabs sit the "All" and
   "Unread (N)" pills and "Mark all read".
+  Selected and unselected tab labels share one `TextStyle` (`titleMedium`),
+  differing only in colour, so a label never grows while the tab animates.
 - Each tab opens with a hero story (full-bleed image, dark gradient, large bold
   headline over it), then a list of rows: square thumbnail centred on the row,
   an uppercase eyebrow line (`NEW · SOURCE · 2H AGO`), a bold headline of up to
