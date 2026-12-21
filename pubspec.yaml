@@ -1,0 +1,48 @@
+name: headway
+description: Headway
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cached_network_image: ^4.1.2
+  dartz: ^0.10.1
+  equatable: ^3.0.0
+  flutter_bloc: ^9.1.2
+  get_it: ^9.3.0
+  html: ^0.15.8
+  http: ^1.7.0
+  path: ^1.9.1
+  sqflite: ^2.4.7
+  url_launcher: ^6.3.3
+  xml: ^7.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+dependency_overrides:
+  path_provider_foundation: 2.5.1
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/fonts/
+
+  fonts:
+    - family: SFProDisplay
+      fonts:
+        - asset: assets/fonts/SFProDisplay-Regular.otf
+          weight: 400
+        - asset: assets/fonts/SFProDisplay-Medium.otf
+          weight: 500
+        - asset: assets/fonts/SFProDisplay-Bold.otf
+          weight: 700

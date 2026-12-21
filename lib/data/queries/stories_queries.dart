@@ -1,0 +1,18 @@
+import 'package:headway/data/datasources/database_schema.dart';
+
+abstract final class StoriesQueries {
+  static const String allLinks = 'SELECT ${DatabaseSchema.columnLink} FROM ${DatabaseSchema.tableStories}';
+  static const String article = 'SELECT ${DatabaseSchema.columnArticle}, ${DatabaseSchema.columnArticleFailedAt} FROM ${DatabaseSchema.tableStories} WHERE ${DatabaseSchema.columnLink} = ?';
+  static const String bookmarked = 'SELECT $_storyColumns FROM ${DatabaseSchema.tableStories} WHERE ${DatabaseSchema.columnIsBookmarked} = 1 ORDER BY ${DatabaseSchema.columnPublishedAt} DESC';
+  static const String byCategory = 'SELECT $_storyColumns FROM ${DatabaseSchema.tableStories} WHERE ${DatabaseSchema.columnCategory} = ? AND (${DatabaseSchema.columnPublishedAt} >= ? OR ${DatabaseSchema.columnIsBookmarked} = 1) AND ${DatabaseSchema.columnSourceName} NOT IN (SELECT ${DatabaseSchema.columnName} FROM ${DatabaseSchema.tableSources} WHERE ${DatabaseSchema.columnEnabled} = 0) ORDER BY ${DatabaseSchema.columnPublishedAt} DESC LIMIT 300';
+  static const String insertIgnore = 'INSERT OR IGNORE INTO ${DatabaseSchema.tableStories} (${DatabaseSchema.columnLink}, ${DatabaseSchema.columnTitle}, ${DatabaseSchema.columnSummary}, ${DatabaseSchema.columnImageUrl}, ${DatabaseSchema.columnSourceName}, ${DatabaseSchema.columnCategory}, ${DatabaseSchema.columnPublishedAt}) VALUES (?, ?, ?, ?, ?, ?, ?)';
+  static const String markDetailsChecked = 'UPDATE ${DatabaseSchema.tableStories} SET ${DatabaseSchema.columnDetailsChecked} = 1 WHERE ${DatabaseSchema.columnLink} = ?';
+  static const String markRead = 'UPDATE ${DatabaseSchema.tableStories} SET ${DatabaseSchema.columnIsRead} = 1 WHERE ${DatabaseSchema.columnLink} = ?';
+  static const String needingDetails = 'SELECT $_storyColumns FROM ${DatabaseSchema.tableStories} WHERE ${DatabaseSchema.columnDetailsChecked} = 0 AND (${DatabaseSchema.columnImageUrl} IS NULL OR length(${DatabaseSchema.columnSummary}) < ?) AND ${DatabaseSchema.columnPublishedAt} >= ? ORDER BY ${DatabaseSchema.columnPublishedAt} DESC LIMIT ?';
+  static const String prune = 'DELETE FROM ${DatabaseSchema.tableStories} WHERE ${DatabaseSchema.columnPublishedAt} < ? AND ${DatabaseSchema.columnIsBookmarked} = 0';
+  static const String setArticle = 'UPDATE ${DatabaseSchema.tableStories} SET ${DatabaseSchema.columnArticle} = ?, ${DatabaseSchema.columnArticleFailedAt} = ? WHERE ${DatabaseSchema.columnLink} = ?';
+  static const String setBookmarked = 'UPDATE ${DatabaseSchema.tableStories} SET ${DatabaseSchema.columnIsBookmarked} = ? WHERE ${DatabaseSchema.columnLink} = ?';
+  static const String _storyColumns = '${DatabaseSchema.columnLink}, ${DatabaseSchema.columnTitle}, ${DatabaseSchema.columnSummary}, ${DatabaseSchema.columnImageUrl}, ${DatabaseSchema.columnSourceName}, ${DatabaseSchema.columnCategory}, ${DatabaseSchema.columnPublishedAt}, ${DatabaseSchema.columnIsBookmarked}, ${DatabaseSchema.columnIsRead}';
+  static const String update = 'UPDATE ${DatabaseSchema.tableStories} SET ${DatabaseSchema.columnTitle} = ?, ${DatabaseSchema.columnSummary} = CASE WHEN length(?) > length(${DatabaseSchema.columnSummary}) THEN ? ELSE ${DatabaseSchema.columnSummary} END, ${DatabaseSchema.columnImageUrl} = COALESCE(?, ${DatabaseSchema.columnImageUrl}), ${DatabaseSchema.columnPublishedAt} = MIN(${DatabaseSchema.columnPublishedAt}, ?) WHERE ${DatabaseSchema.columnLink} = ?';
+  static const String updateDetails = 'UPDATE ${DatabaseSchema.tableStories} SET ${DatabaseSchema.columnSummary} = CASE WHEN length(?) > length(${DatabaseSchema.columnSummary}) THEN ? ELSE ${DatabaseSchema.columnSummary} END, ${DatabaseSchema.columnImageUrl} = COALESCE(${DatabaseSchema.columnImageUrl}, ?) WHERE ${DatabaseSchema.columnLink} = ?';
+}
