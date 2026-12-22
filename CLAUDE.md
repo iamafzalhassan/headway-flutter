@@ -44,11 +44,6 @@ Tool side effects to undo after running them:
   when the installed Flutter SDK is older than the one the lock was resolved
   with. Revert any downgrade. A dependency downgrade is never part of a
   formatting or ordering change.
-- The Flutter SDK lives under a path with an apostrophe (`Flutter SDK's`), which
-  breaks native-asset build hooks on Windows. `dependency_overrides` pins
-  `path_provider_foundation` to 2.5.1, the newest version without
-  `objective_c`. Keep that pin, and never add a package that ships a
-  `hook/build.dart`.
 - `dart format` reformats files that were not touched. Revert those so only
   edited files carry formatting changes.
 

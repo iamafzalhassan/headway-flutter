@@ -108,8 +108,6 @@ android/app/src/main/       MainActivity (share channel), launcher icon and spla
 
 Release builds are signed with the local debug key, so an update installs over the previous build as long as it comes from the same machine.
 
-`pubspec.yaml` pins `path_provider_foundation` to 2.5.1. Newer versions depend on `objective_c`, whose native build step fails when the Flutter SDK path contains an apostrophe. The package is only used on iOS and macOS, so the Android app is unaffected.
-
 ## Testing
 
 There are no automated tests. Headway is a personal app and is tested by hand on a phone.
