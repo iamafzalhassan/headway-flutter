@@ -13,9 +13,8 @@ and no running cost.
 Clean-architecture layering with `flutter_bloc` cubits, `get_it` for injection,
 `dartz` for error handling and `sqflite` for local storage.
 
-Design and plan documents live outside the repo, in
-`C:\Users\AfzalHassan\Desktop\Headway\`. Never create docs, specs, plans or
-notes inside the project. `CLAUDE.md` is the only markdown file in the repo.
+Never create docs, specs, plans or notes inside the project. `CLAUDE.md` is the
+only markdown file in the repo.
 
 Headway is a personal project. It is never published, so the
 `com.example.headway` package and application id stay as they are.
