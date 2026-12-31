@@ -87,10 +87,7 @@ class NewsRepositoryImpl implements NewsRepository {
 
   static List<Story> _parseSafely(String body, FeedSource source, DateTime now, DateTime cutoff) {
     try {
-      return [
-        for (final story in FeedParser.parse(body, source, now))
-          if (story.publishedAt.isAfter(cutoff)) story.publishedAt.isAfter(now) ? story.copyWith(publishedAt: now) : story,
-      ];
+      return [for (final story in FeedParser.parse(body, source, now)) if (story.publishedAt.isAfter(cutoff)) story.publishedAt.isAfter(now) ? story.copyWith(publishedAt: now) : story];
     } on FormatException {
       return const [];
     }
@@ -203,10 +200,7 @@ class NewsRepositoryImpl implements NewsRepository {
       final cutoff = await _cutoff(now);
       final sources = (await _settings.sources()).where((source) => source.enabled).toList();
       final bodies = await Future.wait(sources.map(_fetchBody));
-      final fetched = [
-        for (final (index, body) in bodies.indexed)
-          if (body != null) (bytes: body.bytes, contentType: body.contentType, source: sources[index]),
-      ];
+      final fetched = [for (final (index, body) in bodies.indexed) if (body != null) (bytes: body.bytes, contentType: body.contentType, source: sources[index])];
       if (sources.isNotEmpty && fetched.isEmpty) return const Left(Failure('Could not refresh. Check your connection.'));
       final stories = await _parseInBackground(fetched, now, cutoff);
       final known = await _news.allLinks();

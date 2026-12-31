@@ -72,22 +72,13 @@ class NewsLocalDataSourceImpl implements NewsLocalDataSource {
   Future<List<Story>> bookmarked() => _guard(() async => (await _database.rawQuery(StoriesQueries.bookmarked)).map(StoryRows.toStory).toList());
 
   @override
-  Future<void> markDetailsChecked(List<String> links) => _guard(
-    () => _updateEach(StoriesQueries.markDetailsChecked, [
-      for (final link in links) [link],
-    ]),
-  );
+  Future<void> markDetailsChecked(List<String> links) => _guard(() => _updateEach(StoriesQueries.markDetailsChecked, [for (final link in links) [link]]));
 
   @override
-  Future<void> markRead(List<String> links) => _guard(
-    () => _updateEach(StoriesQueries.markRead, [
-      for (final link in links) [link],
-    ]),
-  );
+  Future<void> markRead(List<String> links) => _guard(() => _updateEach(StoriesQueries.markRead, [for (final link in links) [link]]));
 
   @override
-  Future<List<Story>> needingDetails(DateTime cutoff, int minSummaryLength, int limit) =>
-      _guard(() async => (await _database.rawQuery(StoriesQueries.needingDetails, [minSummaryLength, cutoff.millisecondsSinceEpoch, limit])).map(StoryRows.toStory).toList());
+  Future<List<Story>> needingDetails(DateTime cutoff, int minSummaryLength, int limit) => _guard(() async => (await _database.rawQuery(StoriesQueries.needingDetails, [minSummaryLength, cutoff.millisecondsSinceEpoch, limit])).map(StoryRows.toStory).toList());
 
   @override
   Future<void> prune(DateTime cutoff) => _guard(() => _database.rawDelete(StoriesQueries.prune, [cutoff.millisecondsSinceEpoch]));

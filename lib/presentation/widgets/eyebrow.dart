@@ -22,19 +22,12 @@ class Eyebrow extends StatelessWidget {
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.pill), color: AppColors.accent),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xxs),
-              child: Text(
-                'NEW',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: style?.copyWith(color: AppColors.onAccent, fontWeight: FontWeight.w700),
-              ),
+              child: Text('NEW', maxLines: 1, overflow: TextOverflow.ellipsis, style: style?.copyWith(color: AppColors.onAccent, fontWeight: FontWeight.w700)),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
         ],
-        Flexible(
-          child: Text(text.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
-        ),
+        Flexible(child: Text(text.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: style)),
       ],
     );
   }

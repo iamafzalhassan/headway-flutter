@@ -83,9 +83,7 @@ class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
 
   @override
   Future<void> removeSource(int id) => _guard(() async {
-    final batch = _database.batch()
-      ..rawDelete(SourcesQueries.deleteStories, [id])
-      ..rawDelete(SourcesQueries.delete, [id]);
+    final batch = _database.batch()..rawDelete(SourcesQueries.deleteStories, [id])..rawDelete(SourcesQueries.delete, [id]);
     await batch.commit(noResult: true);
   }, 'Could not remove the source.');
 

@@ -15,12 +15,7 @@ class ScrollFade extends StatelessWidget {
       child: AnimatedOpacity(
         duration: _duration,
         opacity: isVisible ? 1 : 0,
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(begin: Alignment.topCenter, colors: [background.withValues(alpha: 0), background], end: Alignment.bottomCenter),
-          ),
-          height: AppSpacing.scrollFade,
-        ),
+        child: Container(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, colors: [background.withValues(alpha: 0), background], end: Alignment.bottomCenter)), height: AppSpacing.scrollFade),
       ),
     );
   }

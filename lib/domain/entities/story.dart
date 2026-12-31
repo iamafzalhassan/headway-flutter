@@ -17,17 +17,7 @@ class Story extends Equatable {
 
   const Story({this.isBookmarked = false, this.isRead = false, required this.link, required this.sourceName, required this.summary, required this.title, this.imageUrl, required this.publishedAt, required this.category});
 
-  Story copyWith({bool? isBookmarked, bool? isRead, String? summary, String? imageUrl, DateTime? publishedAt}) => Story(
-    isBookmarked: isBookmarked ?? this.isBookmarked,
-    isRead: isRead ?? this.isRead,
-    link: link,
-    sourceName: sourceName,
-    summary: summary ?? this.summary,
-    title: title,
-    imageUrl: imageUrl ?? this.imageUrl,
-    publishedAt: publishedAt ?? this.publishedAt,
-    category: category,
-  );
+  Story copyWith({bool? isBookmarked, bool? isRead, String? summary, String? imageUrl, DateTime? publishedAt}) => Story(isBookmarked: isBookmarked ?? this.isBookmarked, isRead: isRead ?? this.isRead, link: link, sourceName: sourceName, summary: summary ?? this.summary, title: title, imageUrl: imageUrl ?? this.imageUrl, publishedAt: publishedAt ?? this.publishedAt, category: category);
 
   @override
   List<Object?> get props => [isBookmarked, isRead, link, sourceName, summary, title, imageUrl, publishedAt, category];

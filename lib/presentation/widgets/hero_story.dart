@@ -23,11 +23,7 @@ class HeroStory extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           StoryImage(url: cluster.lead.imageUrl),
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(begin: Alignment.topCenter, colors: [AppColors.transparent, AppColors.imageScrim], end: Alignment.bottomCenter, stops: [0.35, 1]),
-            ),
-          ),
+          const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, colors: [AppColors.transparent, AppColors.imageScrim], end: Alignment.bottomCenter, stops: [0.35, 1]))),
           Positioned(
             bottom: AppSpacing.xxl,
             left: AppSpacing.lg,
@@ -37,12 +33,7 @@ class HeroStory extends StatelessWidget {
               children: [
                 Eyebrow(cluster.eyebrowText(DateTime.now()), color: AppColors.onImageMuted, isNew: cluster.isUnread),
                 const SizedBox(height: AppSpacing.sm),
-                Text(
-                  cluster.lead.title,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.text.headlineMedium?.copyWith(color: AppColors.onImage),
-                ),
+                Text(cluster.lead.title, maxLines: 3, overflow: TextOverflow.ellipsis, style: context.text.headlineMedium?.copyWith(color: AppColors.onImage)),
               ],
             ),
           ),

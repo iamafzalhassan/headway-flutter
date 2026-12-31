@@ -17,13 +17,6 @@ abstract final class ImageUrl {
     final width = int.tryParse(parameters['w'] ?? parameters['width'] ?? '');
     final isSmall = parameters.containsKey('resize') || (width != null && width < _targetWidth);
     if (!isSmall || parameters.keys.any(_signatureKeys.contains)) return uri.replace(path: path);
-    return uri.replace(
-      path: path,
-      queryParameters: {
-        for (final entry in parameters.entries)
-          if (!_sizeKeys.contains(entry.key)) entry.key: entry.value,
-        'w': '$_targetWidth',
-      },
-    );
+    return uri.replace(path: path, queryParameters: {for (final entry in parameters.entries) if (!_sizeKeys.contains(entry.key)) entry.key: entry.value, 'w': '$_targetWidth'});
   }
 }

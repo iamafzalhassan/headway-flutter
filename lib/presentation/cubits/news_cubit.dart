@@ -20,10 +20,7 @@ class NewsCubit extends Cubit<NewsState> {
   Future<void> load() => refreshIfStale();
 
   Future<void> markCategoryRead(NewsCategory category) async {
-    final links = {
-      for (final cluster in state.clusters[category] ?? const <StoryCluster>[])
-        if (cluster.isUnread) ...cluster.links,
-    };
+    final links = {for (final cluster in state.clusters[category] ?? const <StoryCluster>[]) if (cluster.isUnread) ...cluster.links};
     if (links.isEmpty) return;
     final result = await _repository.markRead(links.toList());
     result.fold((failure) => emit(state.copyWith(errorMessage: failure.message)), (_) => _updateClusters((cluster) => cluster.links.any(links.contains) ? cluster.asRead() : cluster));

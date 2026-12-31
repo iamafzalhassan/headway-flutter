@@ -55,12 +55,7 @@ class _Pill extends StatelessWidget {
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
-        child: Text(
-          label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: context.text.bodyMedium?.copyWith(color: isSelected ? context.colors.surface : context.colors.onSurface, fontWeight: FontWeight.w500),
-        ),
+        child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.bodyMedium?.copyWith(color: isSelected ? context.colors.surface : context.colors.onSurface, fontWeight: FontWeight.w500)),
       ),
     ),
   );

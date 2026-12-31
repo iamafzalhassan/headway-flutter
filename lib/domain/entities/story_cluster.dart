@@ -18,12 +18,7 @@ class StoryCluster extends Equatable {
 
   StoryCluster asRead() => isUnread ? StoryCluster(lead: lead.copyWith(isRead: true), related: [for (final story in related) story.copyWith(isRead: true)]) : this;
 
-  StoryCluster withBookmark(String link, bool isBookmarked) => lead.link == link && lead.isBookmarked != isBookmarked
-      ? StoryCluster(
-          lead: lead.copyWith(isBookmarked: isBookmarked),
-          related: related,
-        )
-      : this;
+  StoryCluster withBookmark(String link, bool isBookmarked) => lead.link == link && lead.isBookmarked != isBookmarked ? StoryCluster(lead: lead.copyWith(isBookmarked: isBookmarked), related: related) : this;
 
   @override
   List<Object?> get props => [related, lead];

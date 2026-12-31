@@ -19,14 +19,7 @@ class NewsState extends Equatable {
 
   int unreadCount(NewsCategory category) => clusters[category]?.where((cluster) => cluster.isUnread).length ?? 0;
 
-  NewsState copyWith({bool? isLoading, bool? isRefreshing, bool? showUnreadOnly, String? errorMessage, Map<NewsCategory, List<StoryCluster>>? clusters, Set<String>? keptLinks}) => NewsState(
-    isLoading: isLoading ?? this.isLoading,
-    isRefreshing: isRefreshing ?? this.isRefreshing,
-    showUnreadOnly: showUnreadOnly ?? this.showUnreadOnly,
-    errorMessage: errorMessage,
-    clusters: clusters ?? this.clusters,
-    keptLinks: keptLinks ?? this.keptLinks,
-  );
+  NewsState copyWith({bool? isLoading, bool? isRefreshing, bool? showUnreadOnly, String? errorMessage, Map<NewsCategory, List<StoryCluster>>? clusters, Set<String>? keptLinks}) => NewsState(isLoading: isLoading ?? this.isLoading, isRefreshing: isRefreshing ?? this.isRefreshing, showUnreadOnly: showUnreadOnly ?? this.showUnreadOnly, errorMessage: errorMessage, clusters: clusters ?? this.clusters, keptLinks: keptLinks ?? this.keptLinks);
 
   @override
   List<Object?> get props => [isLoading, isRefreshing, showUnreadOnly, errorMessage, clusters, keptLinks];

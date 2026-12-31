@@ -71,7 +71,7 @@ Editorial, after the "Meridiano" news concept: quiet, typographic and image-led.
 
 - A strict member ordering convention for every class: fields sorted by type tier, then type, then name; methods ordered by call order.
 - No comments in source. Names, types and ordering carry the meaning.
-- `dart format` at a 240-column page width.
+- One statement per line with no page width limit. `dart format` is not used.
 - No packages that add analytics, ads or tracking, and none that need code generation.
 
 ## Project structure

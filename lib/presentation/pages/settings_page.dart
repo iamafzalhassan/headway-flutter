@@ -58,11 +58,7 @@ class _SettingsViewState extends State<_SettingsView> {
     if (confirmed == true && source.id != null) await cubit.removeSource(source.id!);
   }
 
-  Future<void> _openAddSource() => showModalBottomSheet<void>(
-    builder: (_) => BlocProvider.value(value: context.read<SettingsCubit>(), child: const AddSourceSheet()),
-    context: context,
-    isScrollControlled: true,
-  );
+  Future<void> _openAddSource() => showModalBottomSheet<void>(builder: (_) => BlocProvider.value(value: context.read<SettingsCubit>(), child: const AddSourceSheet()), context: context, isScrollControlled: true);
 
   @override
   void dispose() {
@@ -94,47 +90,25 @@ class _SettingsViewState extends State<_SettingsView> {
                       child: Wrap(
                         runSpacing: AppSpacing.sm,
                         spacing: AppSpacing.sm,
-                        children: [
-                          for (final days in FeedCatalog.retentionOptions)
-                            ChoiceChip(
-                              label: Text('$days days', maxLines: 1, overflow: TextOverflow.ellipsis),
-                              onSelected: (_) => cubit.setRetentionDays(days),
-                              selected: state.retentionDays == days,
-                            ),
-                        ],
+                        children: [for (final days in FeedCatalog.retentionOptions) ChoiceChip(label: Text('$days days', maxLines: 1, overflow: TextOverflow.ellipsis), onSelected: (_) => cubit.setRetentionDays(days), selected: state.retentionDays == days)],
                       ),
                     ),
                     const SectionLabel('Mute words'),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                      child: TextField(
-                        controller: _muteController,
-                        decoration: InputDecoration(
-                          hintText: 'Hide stories that mention…',
-                          suffixIcon: IconButton(icon: const Icon(Icons.add_rounded), onPressed: _addMuteWord, tooltip: 'Add mute word'),
-                        ),
-                        onSubmitted: (_) => _addMuteWord(),
-                        textInputAction: TextInputAction.done,
-                      ),
+                      child: TextField(controller: _muteController, decoration: InputDecoration(hintText: 'Hide stories that mention…', suffixIcon: IconButton(icon: const Icon(Icons.add_rounded), onPressed: _addMuteWord, tooltip: 'Add mute word')), onSubmitted: (_) => _addMuteWord(), textInputAction: TextInputAction.done),
                     ),
                     Padding(
                       padding: const EdgeInsets.all(AppSpacing.lg),
                       child: Wrap(
                         runSpacing: AppSpacing.sm,
                         spacing: AppSpacing.sm,
-                        children: [
-                          for (final word in state.muteWords)
-                            Chip(
-                              label: Text(word, maxLines: 1, overflow: TextOverflow.ellipsis),
-                              onDeleted: () => cubit.removeMuteWord(word),
-                            ),
-                        ],
+                        children: [for (final word in state.muteWords) Chip(label: Text(word, maxLines: 1, overflow: TextOverflow.ellipsis), onDeleted: () => cubit.removeMuteWord(word))],
                       ),
                     ),
                     for (final category in NewsCategory.values) ...[
                       SectionLabel(category.label),
-                      for (final source in state.sources.where((source) => source.category == category && source.id != null))
-                        SourceTile(onChanged: (enabled) => cubit.setSourceEnabled(source.id!, enabled), onDelete: source.isDefault ? null : () => _confirmRemove(source), source: source),
+                      for (final source in state.sources.where((source) => source.category == category && source.id != null)) SourceTile(onChanged: (enabled) => cubit.setSourceEnabled(source.id!, enabled), onDelete: source.isDefault ? null : () => _confirmRemove(source), source: source),
                     ],
                     Padding(
                       padding: const EdgeInsets.all(AppSpacing.lg),

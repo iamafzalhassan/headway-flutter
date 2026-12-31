@@ -49,9 +49,7 @@ class StoryRowSkeleton extends StatelessWidget {
                 ),
                 const SizedBox.square(
                   dimension: kMinInteractiveDimension,
-                  child: Center(
-                    child: Skeleton(height: AppSpacing.iconMd, radius: AppRadius.xs, width: AppSpacing.iconMd),
-                  ),
+                  child: Center(child: Skeleton(height: AppSpacing.iconMd, radius: AppRadius.xs, width: AppSpacing.iconMd)),
                 ),
               ],
             ),

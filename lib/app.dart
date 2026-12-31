@@ -11,14 +11,6 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => serviceLocator<NewsCubit>()..load(),
-    child: MaterialApp(
-      darkTheme: AppTheme.dark,
-      debugShowCheckedModeBanner: false,
-      home: const HomePage(),
-      scrollBehavior: const MaterialScrollBehavior().copyWith(scrollbars: false),
-      theme: AppTheme.light,
-      themeMode: ThemeMode.system,
-      title: 'Headway',
-    ),
+    child: MaterialApp(darkTheme: AppTheme.dark, debugShowCheckedModeBanner: false, home: const HomePage(), scrollBehavior: const MaterialScrollBehavior().copyWith(scrollbars: false), theme: AppTheme.light, themeMode: ThemeMode.system, title: 'Headway'),
   );
 }

@@ -40,12 +40,7 @@ class StoryRow extends StatelessWidget {
                     children: [
                       Eyebrow(cluster.eyebrowText(DateTime.now()), isNew: cluster.isUnread),
                       const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        cluster.lead.title,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.text.titleMedium?.copyWith(color: cluster.isUnread ? null : context.colors.onSurfaceVariant),
-                      ),
+                      Text(cluster.lead.title, maxLines: 3, overflow: TextOverflow.ellipsis, style: context.text.titleMedium?.copyWith(color: cluster.isUnread ? null : context.colors.onSurfaceVariant)),
                     ],
                   ),
                 ),

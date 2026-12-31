@@ -25,7 +25,6 @@ Claude runs these:
 
 ```bash
 flutter analyze
-dart format lib
 ```
 
 The developer runs these. Claude never does:
@@ -43,8 +42,6 @@ Tool side effects to undo after running them:
   when the installed Flutter SDK is older than the one the lock was resolved
   with. Revert any downgrade. A dependency downgrade is never part of a
   formatting or ordering change.
-- `dart format` reformats files that were not touched. Revert those so only
-  edited files carry formatting changes.
 
 ## Data rules
 
@@ -103,10 +100,16 @@ Tool side effects to undo after running them:
 - **Claude never runs or tests the app. The developer does all testing.**
   Do not run `flutter test`, `flutter run`, `flutter build`, `flutter drive`,
   `adb`, gradle, or an emulator, not to "verify", not to "check it works", not
-  once at the end. Claude runs `flutter analyze` and `dart format` only.
+  once at the end. Claude runs `flutter analyze` only.
   Report what was changed and let the developer run it.
-- **Avoid line breaks.** Keep a statement on one line wherever `dart format` at
-  `page_width: 240` allows.
+- **Never break a statement across lines.** Every statement, call, parameter
+  list, collection and string stays on one line, however long it gets. There is
+  no page width limit. Only widgets that hold other widgets open up, with one
+  property or child per line; a simple widget stays on one line. Function
+  bodies, `switch` cases and `..` calls that stand as their own statement keep
+  one item per line.
+- **Do not run `dart format`** or the IDE's reformat. It splits short widgets
+  whatever the width is. Indent with 2 spaces by hand.
 - **Spacing is tokenised.** Every padding, gap, size, icon size, border width,
   image size and radius comes from `AppSpacing` or `AppRadius` in
   `lib/core/theme/app_spacing.dart`, on a 4pt grid. Never a bare number in a
@@ -342,13 +345,11 @@ way to satisfy the tool in code.
 
 - Methods, getters, setters, and functions whose body is a single expression or
   `return` always use `=>` — including `build`.
-- Function literals use `=>` when their single expression fits on one line;
+- Function literals use `=>` when their body is a single expression;
   otherwise they keep a block body.
-- Multi-statement bodies stay expanded — `dart format` re-expands them anyway.
-- Introduce no line break that `dart format` would not require at 240 columns
-  (§9). Never hand-join past 240 — `dart format` splits it straight back. Never
-  hand-split either: the Dart 3.7+ tall formatter ignores trailing commas and
-  rejoins anything that fits, so a trailing comma is not a way to force a break.
+- Multi-statement bodies stay expanded.
+- Never break a statement across lines, and do not run `dart format`. See the
+  hard constraint above.
 
 ## 6. Widget properties at call sites
 
@@ -426,7 +427,7 @@ parameters never changes a call site, so this is always safe to correct.
 
 ```yaml
 formatter:
-  page_width: 240
+  page_width: 100000
 
 linter:
   rules:

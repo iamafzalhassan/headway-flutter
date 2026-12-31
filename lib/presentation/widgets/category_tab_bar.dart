@@ -18,9 +18,7 @@ class CategoryTabBar extends StatelessWidget implements PreferredSizeWidget {
     buildWhen: (previous, current) => previous.clusters != current.clusters,
     builder: (context, state) => TabBar(
       dividerColor: AppColors.transparent,
-      indicator: const UnderlineTabIndicator(
-        borderSide: BorderSide(color: AppColors.accent, width: AppSpacing.tabIndicatorHeight),
-      ),
+      indicator: const UnderlineTabIndicator(borderSide: BorderSide(color: AppColors.accent, width: AppSpacing.tabIndicatorHeight)),
       indicatorSize: TabBarIndicatorSize.label,
       isScrollable: true,
       labelColor: context.colors.onSurface,
@@ -29,12 +27,7 @@ class CategoryTabBar extends StatelessWidget implements PreferredSizeWidget {
       overlayColor: const WidgetStatePropertyAll(AppColors.transparent),
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
       tabAlignment: TabAlignment.start,
-      tabs: [
-        for (final category in NewsCategory.values)
-          Tab(
-            child: _TabLabel(count: state.unreadCount(category), label: category.label),
-          ),
-      ],
+      tabs: [for (final category in NewsCategory.values) Tab(child: _TabLabel(count: state.unreadCount(category), label: category.label))],
       unselectedLabelColor: context.colors.onSurfaceVariant,
       unselectedLabelStyle: context.text.titleMedium,
     ),
@@ -57,12 +50,7 @@ class _TabLabel extends StatelessWidget {
       if (count > 0)
         Padding(
           padding: const EdgeInsets.only(left: AppSpacing.xxs),
-          child: Text(
-            count > 99 ? '99+' : '$count',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: context.text.labelSmall?.copyWith(color: AppColors.accent, fontWeight: FontWeight.w700, letterSpacing: 0),
-          ),
+          child: Text(count > 99 ? '99+' : '$count', maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelSmall?.copyWith(color: AppColors.accent, fontWeight: FontWeight.w700, letterSpacing: 0)),
         ),
     ],
   );

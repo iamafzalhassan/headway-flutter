@@ -35,11 +35,7 @@ class _BookmarksView extends StatelessWidget {
     final bookmarks = context.read<BookmarksCubit>();
     final news = context.read<NewsCubit>();
     final clusters = [for (final story in stories) StoryCluster(lead: story)];
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => StoryPage(initialIndex: index, clusters: clusters, onViewed: news.markRead),
-      ),
-    );
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => StoryPage(initialIndex: index, clusters: clusters, onViewed: news.markRead)));
     await bookmarks.load();
   }
 
@@ -51,25 +47,10 @@ class _BookmarksView extends StatelessWidget {
       listenWhen: (previous, current) => current.errorMessage != null && previous.errorMessage != current.errorMessage,
       builder: (context, state) {
         if (state.isLoading) {
-          return ListView.separated(
-            itemBuilder: (_, _) => const StoryRowSkeleton(),
-            itemCount: _skeletonRows,
-            padding: const EdgeInsets.only(bottom: AppSpacing.xxxl),
-            physics: const NeverScrollableScrollPhysics(),
-            separatorBuilder: (_, _) => const Divider(endIndent: AppSpacing.lg, indent: AppSpacing.lg),
-          );
+          return ListView.separated(itemBuilder: (_, _) => const StoryRowSkeleton(), itemCount: _skeletonRows, padding: const EdgeInsets.only(bottom: AppSpacing.xxxl), physics: const NeverScrollableScrollPhysics(), separatorBuilder: (_, _) => const Divider(endIndent: AppSpacing.lg, indent: AppSpacing.lg));
         }
         if (state.stories.isEmpty) return const EmptyView(message: 'Tap the bookmark icon on any story to keep it here.', title: 'No bookmarks yet');
-        return ListView.separated(
-          itemBuilder: (context, index) => StoryRow(
-            cluster: StoryCluster(lead: state.stories[index]),
-            onBookmark: () => _remove(context, state.stories[index]),
-            onTap: () => _open(context, state.stories, index),
-          ),
-          itemCount: state.stories.length,
-          padding: const EdgeInsets.only(bottom: AppSpacing.xxxl),
-          separatorBuilder: (_, _) => const Divider(endIndent: AppSpacing.lg, indent: AppSpacing.lg),
-        );
+        return ListView.separated(itemBuilder: (context, index) => StoryRow(cluster: StoryCluster(lead: state.stories[index]), onBookmark: () => _remove(context, state.stories[index]), onTap: () => _open(context, state.stories, index)), itemCount: state.stories.length, padding: const EdgeInsets.only(bottom: AppSpacing.xxxl), separatorBuilder: (_, _) => const Divider(endIndent: AppSpacing.lg, indent: AppSpacing.lg));
       },
     ),
   );

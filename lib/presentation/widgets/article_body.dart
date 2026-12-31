@@ -38,11 +38,7 @@ class ArticleBody extends StatelessWidget {
     ArticleBlockKind.quote => Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(
-            left: BorderSide(color: context.colors.outlineVariant, width: AppSpacing.xxs),
-          ),
-        ),
+        decoration: BoxDecoration(border: Border(left: BorderSide(color: context.colors.outlineVariant, width: AppSpacing.xxs))),
         child: Padding(
           padding: const EdgeInsets.only(left: AppSpacing.lg),
           child: Text(block.text, style: context.text.bodyLarge?.copyWith(fontStyle: FontStyle.italic)),

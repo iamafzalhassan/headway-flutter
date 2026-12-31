@@ -16,14 +16,7 @@ class SettingsState extends Equatable {
 
   const SettingsState({this.isLoading = true, this.sourcesChanged = false, this.retentionDays = FeedCatalog.defaultRetentionDays, this.errorMessage, this.sources = const [], this.muteWords = const []});
 
-  SettingsState copyWith({bool? isLoading, bool? sourcesChanged, int? retentionDays, String? errorMessage, List<FeedSource>? sources, List<String>? muteWords}) => SettingsState(
-    isLoading: isLoading ?? this.isLoading,
-    sourcesChanged: sourcesChanged ?? this.sourcesChanged,
-    retentionDays: retentionDays ?? this.retentionDays,
-    errorMessage: errorMessage,
-    sources: sources ?? this.sources,
-    muteWords: muteWords ?? this.muteWords,
-  );
+  SettingsState copyWith({bool? isLoading, bool? sourcesChanged, int? retentionDays, String? errorMessage, List<FeedSource>? sources, List<String>? muteWords}) => SettingsState(isLoading: isLoading ?? this.isLoading, sourcesChanged: sourcesChanged ?? this.sourcesChanged, retentionDays: retentionDays ?? this.retentionDays, errorMessage: errorMessage, sources: sources ?? this.sources, muteWords: muteWords ?? this.muteWords);
 
   @override
   List<Object?> get props => [isLoading, sourcesChanged, retentionDays, errorMessage, sources, muteWords];

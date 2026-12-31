@@ -21,23 +21,12 @@ class SourceTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                source.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.text.titleMedium?.copyWith(fontWeight: FontWeight.w500),
-              ),
+              Text(source.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleMedium?.copyWith(fontWeight: FontWeight.w500)),
               Text(Uri.tryParse(source.url)?.host ?? source.url, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.bodySmall),
             ],
           ),
         ),
-        if (onDelete != null)
-          IconButton(
-            color: context.colors.onSurfaceVariant,
-            icon: const Icon(Icons.delete_outline_rounded, size: AppSpacing.iconMd),
-            onPressed: onDelete,
-            tooltip: 'Remove source',
-          ),
+        if (onDelete != null) IconButton(color: context.colors.onSurfaceVariant, icon: const Icon(Icons.delete_outline_rounded, size: AppSpacing.iconMd), onPressed: onDelete, tooltip: 'Remove source'),
         Switch(onChanged: onChanged, value: source.enabled),
       ],
     ),

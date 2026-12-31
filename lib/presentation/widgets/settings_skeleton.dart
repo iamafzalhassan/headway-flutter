@@ -25,14 +25,7 @@ class SettingsSkeleton extends StatelessWidget {
           child: Wrap(
             runSpacing: AppSpacing.sm,
             spacing: AppSpacing.sm,
-            children: [
-              for (final days in FeedCatalog.retentionOptions)
-                ChoiceChip(
-                  label: Text('$days days', maxLines: 1, overflow: TextOverflow.ellipsis, style: _hiddenLabel),
-                  onSelected: (_) {},
-                  selected: false,
-                ),
-            ],
+            children: [for (final days in FeedCatalog.retentionOptions) ChoiceChip(label: Text('$days days', maxLines: 1, overflow: TextOverflow.ellipsis, style: _hiddenLabel), onSelected: (_) {}, selected: false)],
           ),
         ),
       ),
@@ -40,10 +33,7 @@ class SettingsSkeleton extends StatelessWidget {
       const SkeletonPulse(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-          child: TextField(
-            decoration: InputDecoration(suffixIcon: SizedBox.square(dimension: kMinInteractiveDimension)),
-            readOnly: true,
-          ),
+          child: TextField(decoration: InputDecoration(suffixIcon: SizedBox.square(dimension: kMinInteractiveDimension)), readOnly: true),
         ),
       ),
       SkeletonPulse(
@@ -52,14 +42,7 @@ class SettingsSkeleton extends StatelessWidget {
           child: Wrap(
             runSpacing: AppSpacing.sm,
             spacing: AppSpacing.sm,
-            children: [
-              for (final word in FeedCatalog.defaultMuteWords.take(_muteWordChips))
-                Chip(
-                  deleteIconColor: AppColors.transparent,
-                  label: Text(word, maxLines: 1, overflow: TextOverflow.ellipsis, style: _hiddenLabel),
-                  onDeleted: () {},
-                ),
-            ],
+            children: [for (final word in FeedCatalog.defaultMuteWords.take(_muteWordChips)) Chip(deleteIconColor: AppColors.transparent, label: Text(word, maxLines: 1, overflow: TextOverflow.ellipsis, style: _hiddenLabel), onDeleted: () {})],
           ),
         ),
       ),

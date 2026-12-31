@@ -1,29 +1,7 @@
 abstract final class FeedDate {
   static const List<String> _months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
-  static const Map<String, int> _zoneMinutes = {
-    'aedt': 660,
-    'aest': 600,
-    'bst': 60,
-    'cdt': -300,
-    'cest': 120,
-    'cet': 60,
-    'cst': -360,
-    'edt': -240,
-    'eest': 180,
-    'eet': 120,
-    'est': -300,
-    'gmt': 0,
-    'ist': 330,
-    'jst': 540,
-    'mdt': -360,
-    'mst': -420,
-    'pdt': -420,
-    'pst': -480,
-    'ut': 0,
-    'utc': 0,
-    'z': 0,
-  };
+  static const Map<String, int> _zoneMinutes = {'aedt': 660, 'aest': 600, 'bst': 60, 'cdt': -300, 'cest': 120, 'cet': 60, 'cst': -360, 'edt': -240, 'eest': 180, 'eet': 120, 'est': -300, 'gmt': 0, 'ist': 330, 'jst': 540, 'mdt': -360, 'mst': -420, 'pdt': -420, 'pst': -480, 'ut': 0, 'utc': 0, 'z': 0};
 
   static final RegExp _rfc822 = RegExp(r'(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\s+(\d{2,4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([+-]\d{2}:?\d{2}|[A-Za-z]{1,4})?');
 

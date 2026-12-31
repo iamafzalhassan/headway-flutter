@@ -31,15 +31,7 @@ abstract final class FeedParser {
     final content = _text(entry, 'content');
     final summary = _text(entry, 'summary');
     final thumbnail = entry.childElements.where((element) => element.qualifiedName == 'media:thumbnail').firstOrNull?.getAttribute('url');
-    return _story(
-      body: summary.isNotEmpty ? summary : content,
-      image: thumbnail ?? HtmlText.firstImage(content.isNotEmpty ? content : summary),
-      link: _atomLink(entry) ?? '',
-      publishedAt: FeedDate.parse(_text(entry, 'published')) ?? FeedDate.parse(_text(entry, 'updated')) ?? fetchedAt,
-      publisher: '',
-      rawTitle: _text(entry, 'title'),
-      source: source,
-    );
+    return _story(body: summary.isNotEmpty ? summary : content, image: thumbnail ?? HtmlText.firstImage(content.isNotEmpty ? content : summary), link: _atomLink(entry) ?? '', publishedAt: FeedDate.parse(_text(entry, 'published')) ?? FeedDate.parse(_text(entry, 'updated')) ?? fetchedAt, publisher: '', rawTitle: _text(entry, 'title'), source: source);
   }
 
   static String? _atomLink(XmlElement entry) {
@@ -53,15 +45,7 @@ abstract final class FeedParser {
     final guidLink = guid != null && guid.getAttribute('isPermaLink') != 'false' && guid.innerText.trim().startsWith('http') ? guid.innerText.trim() : '';
     final content = _text(item, 'content:encoded');
     final description = _text(item, 'description');
-    return _story(
-      body: description.isNotEmpty ? description : content,
-      image: _rssImage(item) ?? HtmlText.firstImage(content.isNotEmpty ? content : description),
-      link: _text(item, 'link').isNotEmpty ? _text(item, 'link') : guidLink,
-      publishedAt: FeedDate.parse(_text(item, 'pubDate')) ?? FeedDate.parse(_text(item, 'dc:date')) ?? fetchedAt,
-      publisher: _text(item, 'source'),
-      rawTitle: _text(item, 'title'),
-      source: source,
-    );
+    return _story(body: description.isNotEmpty ? description : content, image: _rssImage(item) ?? HtmlText.firstImage(content.isNotEmpty ? content : description), link: _text(item, 'link').isNotEmpty ? _text(item, 'link') : guidLink, publishedAt: FeedDate.parse(_text(item, 'pubDate')) ?? FeedDate.parse(_text(item, 'dc:date')) ?? fetchedAt, publisher: _text(item, 'source'), rawTitle: _text(item, 'title'), source: source);
   }
 
   static String _text(XmlElement element, String qualifiedName) => element.childElements.where((child) => child.qualifiedName == qualifiedName).firstOrNull?.innerText.trim() ?? '';
@@ -99,10 +83,7 @@ abstract final class FeedParser {
     final uri = Uri.tryParse(link.trim());
     if (uri == null || !(uri.isScheme('http') || uri.isScheme('https')) || uri.host.isEmpty) return null;
     if (uri.host == FeedCatalog.googleNewsHost) return uri.toString();
-    final query = {
-      for (final entry in uri.queryParameters.entries)
-        if (!_trackingKeys.contains(entry.key.toLowerCase()) && !_trackingPrefixes.any((prefix) => entry.key.toLowerCase().startsWith(prefix))) entry.key: entry.value,
-    };
+    final query = {for (final entry in uri.queryParameters.entries) if (!_trackingKeys.contains(entry.key.toLowerCase()) && !_trackingPrefixes.any((prefix) => entry.key.toLowerCase().startsWith(prefix))) entry.key: entry.value};
     final path = uri.path.length > 1 && uri.path.endsWith('/') ? uri.path.substring(0, uri.path.length - 1) : uri.path;
     return Uri(scheme: uri.scheme, host: uri.host.toLowerCase(), port: uri.hasPort && uri.port != 443 && uri.port != 80 ? uri.port : null, path: path, queryParameters: query.isEmpty ? null : query).toString();
   }

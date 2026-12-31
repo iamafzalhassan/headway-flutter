@@ -37,11 +37,7 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _openStory(List<StoryCluster> clusters, int index) async {
     final news = context.read<NewsCubit>();
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => StoryPage(initialIndex: index, clusters: clusters, onViewed: news.markRead),
-      ),
-    );
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => StoryPage(initialIndex: index, clusters: clusters, onViewed: news.markRead)));
   }
 
   @override
@@ -65,24 +61,14 @@ class _HomePageState extends State<HomePage> {
       child: Scaffold(
         appBar: AppBar(
           actions: [
-            IconButton(
-              icon: const Icon(Icons.bookmarks_outlined, size: AppSpacing.iconLg),
-              onPressed: _openBookmarks,
-              tooltip: 'Bookmarks',
-            ),
-            IconButton(
-              icon: const Icon(Icons.tune_rounded, size: AppSpacing.iconLg),
-              onPressed: _openSettings,
-              tooltip: 'Settings',
-            ),
+            IconButton(icon: const Icon(Icons.bookmarks_outlined, size: AppSpacing.iconLg), onPressed: _openBookmarks, tooltip: 'Bookmarks'),
+            IconButton(icon: const Icon(Icons.tune_rounded, size: AppSpacing.iconLg), onPressed: _openSettings, tooltip: 'Settings'),
           ],
           bottom: const CategoryTabBar(),
           centerTitle: false,
           title: const Wordmark(),
         ),
-        body: TabBarView(
-          children: [for (final category in NewsCategory.values) CategoryFeed(category: category, onOpen: _openStory)],
-        ),
+        body: TabBarView(children: [for (final category in NewsCategory.values) CategoryFeed(category: category, onOpen: _openStory)]),
       ),
     ),
   );

@@ -54,10 +54,7 @@ class _StoryPageState extends State<StoryPage> {
   }
 
   void _releaseFarArticles(int index) {
-    final nearby = {
-      for (var offset = -_articleWindow; offset <= _articleWindow; offset++)
-        if (index + offset >= 0 && index + offset < widget.clusters.length) widget.clusters[index + offset].lead.link,
-    };
+    final nearby = {for (var offset = -_articleWindow; offset <= _articleWindow; offset++) if (index + offset >= 0 && index + offset < widget.clusters.length) widget.clusters[index + offset].lead.link};
     _articles.removeWhere((link, cubit) {
       final isFar = !nearby.contains(link);
       if (isFar) cubit.close();
@@ -171,12 +168,7 @@ class _StoryViewState extends State<_StoryView> {
               slivers: [
                 SliverAppBar(
                   actions: [
-                    IconButton(
-                      color: iconColor ?? context.colors.onSurface,
-                      icon: const Icon(Icons.share_outlined, size: AppSpacing.iconLg),
-                      onPressed: _share,
-                      tooltip: 'Share link',
-                    ),
+                    IconButton(color: iconColor ?? context.colors.onSurface, icon: const Icon(Icons.share_outlined, size: AppSpacing.iconLg), onPressed: _share, tooltip: 'Share link'),
                     BookmarkButton(color: iconColor ?? context.colors.onSurface, isBookmarked: widget.isBookmarked, onPressed: widget.onToggleBookmark, size: AppSpacing.iconLg),
                   ],
                   expandedHeight: _hasImage ? AppSpacing.storyImageHeight : null,
@@ -186,11 +178,7 @@ class _StoryViewState extends State<_StoryView> {
                             fit: StackFit.expand,
                             children: [
                               StoryImage(url: lead.imageUrl),
-                              const DecoratedBox(
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(begin: Alignment.topCenter, colors: [AppColors.imageTopScrim, AppColors.transparent], end: Alignment.bottomCenter, stops: [0, 0.5]),
-                                ),
-                              ),
+                              const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, colors: [AppColors.imageTopScrim, AppColors.transparent], end: Alignment.bottomCenter, stops: [0, 0.5]))),
                             ],
                           ),
                         )
@@ -220,9 +208,7 @@ class _StoryViewState extends State<_StoryView> {
                   const SliverToBoxAdapter(child: SectionLabel('Also covered by')),
                   SliverPadding(
                     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                    sliver: SliverList.list(
-                      children: [for (final (index, story) in widget.cluster.related.indexed) RelatedSourceTile(number: index + 1, onTap: () => _open(story.link), story: story)],
-                    ),
+                    sliver: SliverList.list(children: [for (final (index, story) in widget.cluster.related.indexed) RelatedSourceTile(number: index + 1, onTap: () => _open(story.link), story: story)]),
                   ),
                 ],
                 SliverToBoxAdapter(child: SizedBox(height: AppSpacing.controlHeight + AppSpacing.lg + MediaQuery.paddingOf(context).bottom)),

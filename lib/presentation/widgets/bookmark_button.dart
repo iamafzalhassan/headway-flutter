@@ -15,10 +15,5 @@ class BookmarkButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) => IconButton(
-    color: isBookmarked ? AppColors.accent : color ?? context.colors.onSurfaceVariant,
-    icon: Icon(isBookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, size: size),
-    onPressed: onPressed,
-    tooltip: isBookmarked ? 'Remove bookmark' : 'Bookmark',
-  );
+  Widget build(BuildContext context) => IconButton(color: isBookmarked ? AppColors.accent : color ?? context.colors.onSurfaceVariant, icon: Icon(isBookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, size: size), onPressed: onPressed, tooltip: isBookmarked ? 'Remove bookmark' : 'Bookmark');
 }

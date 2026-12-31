@@ -16,9 +16,7 @@ class Wordmark extends StatelessWidget {
         padding: EdgeInsets.only(bottom: AppSpacing.sm, left: AppSpacing.xxs),
         child: SizedBox.square(
           dimension: AppSpacing.accentDot,
-          child: DecoratedBox(
-            decoration: BoxDecoration(color: AppColors.accent, shape: BoxShape.circle),
-          ),
+          child: DecoratedBox(decoration: BoxDecoration(color: AppColors.accent, shape: BoxShape.circle)),
         ),
       ),
     ],

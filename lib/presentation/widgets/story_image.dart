@@ -17,15 +17,7 @@ class StoryImage extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth.isFinite ? (constraints.maxWidth * MediaQuery.devicePixelRatioOf(context)).round() : null;
-        return CachedNetworkImage(
-          errorWidget: (_, _, _) => placeholder,
-          fadeInDuration: Durations.short4,
-          fit: BoxFit.cover,
-          imageUrl: imageUrl,
-          maxWidthDiskCache: width,
-          memCacheWidth: width,
-          placeholder: (_, _) => const Skeleton(height: double.infinity, radius: AppRadius.none, width: double.infinity),
-        );
+        return CachedNetworkImage(errorWidget: (_, _, _) => placeholder, fadeInDuration: Durations.short4, fit: BoxFit.cover, imageUrl: imageUrl, maxWidthDiskCache: width, memCacheWidth: width, placeholder: (_, _) => const Skeleton(height: double.infinity, radius: AppRadius.none, width: double.infinity));
       },
     );
   }

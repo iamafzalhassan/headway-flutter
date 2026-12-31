@@ -48,33 +48,14 @@ class _AddSourceSheetState extends State<AddSourceSheet> {
       children: [
         Text('Add source', maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleLarge),
         const SizedBox(height: AppSpacing.lg),
-        TextField(
-          controller: _nameController,
-          decoration: const InputDecoration(hintText: 'Name, e.g. Kotaku'),
-          textCapitalization: TextCapitalization.words,
-          textInputAction: TextInputAction.next,
-        ),
+        TextField(controller: _nameController, decoration: const InputDecoration(hintText: 'Name, e.g. Kotaku'), textCapitalization: TextCapitalization.words, textInputAction: TextInputAction.next),
         const SizedBox(height: AppSpacing.md),
-        TextField(
-          autocorrect: false,
-          controller: _urlController,
-          decoration: const InputDecoration(hintText: 'Feed link, e.g. https://site.com/feed'),
-          keyboardType: TextInputType.url,
-          onSubmitted: (_) => _isSaving ? null : _save(),
-          textInputAction: TextInputAction.done,
-        ),
+        TextField(autocorrect: false, controller: _urlController, decoration: const InputDecoration(hintText: 'Feed link, e.g. https://site.com/feed'), keyboardType: TextInputType.url, onSubmitted: (_) => _isSaving ? null : _save(), textInputAction: TextInputAction.done),
         const SizedBox(height: AppSpacing.lg),
         Wrap(
           runSpacing: AppSpacing.sm,
           spacing: AppSpacing.sm,
-          children: [
-            for (final category in NewsCategory.values)
-              ChoiceChip(
-                label: Text(category.label, maxLines: 1, overflow: TextOverflow.ellipsis),
-                onSelected: (_) => setState(() => _category = category),
-                selected: _category == category,
-              ),
-          ],
+          children: [for (final category in NewsCategory.values) ChoiceChip(label: Text(category.label, maxLines: 1, overflow: TextOverflow.ellipsis), onSelected: (_) => setState(() => _category = category), selected: _category == category)],
         ),
         BlocSelector<SettingsCubit, SettingsState, String?>(
           selector: (state) => state.errorMessage,

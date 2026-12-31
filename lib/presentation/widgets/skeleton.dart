@@ -17,9 +17,7 @@ class Skeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fill = DecoratedBox(
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(radius), color: context.colors.surfaceContainerHighest),
-    );
+    final fill = DecoratedBox(decoration: BoxDecoration(borderRadius: BorderRadius.circular(radius), color: context.colors.surfaceContainerHighest));
     final textStyle = this.textStyle;
     return SkeletonPulse(
       child: SizedBox(

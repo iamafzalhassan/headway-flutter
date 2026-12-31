@@ -6,7 +6,7 @@ analyzer:
     - android/**
 
 formatter:
-  page_width: 240
+  page_width: 100000
 
 linter:
   rules:

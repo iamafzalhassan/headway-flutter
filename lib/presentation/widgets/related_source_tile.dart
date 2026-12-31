@@ -23,12 +23,7 @@ class RelatedSourceTile extends StatelessWidget {
         children: [
           SizedBox(
             width: AppSpacing.markerWidth,
-            child: Text(
-              number.toString().padLeft(2, '0'),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: context.text.titleMedium?.copyWith(color: AppColors.accent),
-            ),
+            child: Text(number.toString().padLeft(2, '0'), maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleMedium?.copyWith(color: AppColors.accent)),
           ),
           Expanded(
             child: Column(

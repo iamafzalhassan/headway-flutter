@@ -28,12 +28,7 @@ class _CategoryFeedState extends State<CategoryFeed> with AutomaticKeepAliveClie
   static const int _heroWindow = 5;
   static const int _skeletonRows = 6;
 
-  bool _shouldRebuild(NewsState previous, NewsState current) =>
-      previous.clusters[widget.category] != current.clusters[widget.category] ||
-      previous.isLoading != current.isLoading ||
-      previous.isRefreshing != current.isRefreshing ||
-      previous.showUnreadOnly != current.showUnreadOnly ||
-      previous.keptLinks != current.keptLinks;
+  bool _shouldRebuild(NewsState previous, NewsState current) => previous.clusters[widget.category] != current.clusters[widget.category] || previous.isLoading != current.isLoading || previous.isRefreshing != current.isRefreshing || previous.showUnreadOnly != current.showUnreadOnly || previous.keptLinks != current.keptLinks;
 
   List<Widget> _content(NewsState state, NewsCubit cubit) {
     final clusters = state.clustersFor(widget.category);
@@ -41,11 +36,7 @@ class _CategoryFeedState extends State<CategoryFeed> with AutomaticKeepAliveClie
       return [
         const SliverToBoxAdapter(child: HeroStorySkeleton()),
         const SliverToBoxAdapter(child: SectionLabel('Latest')),
-        SliverList.separated(
-          itemBuilder: (_, _) => const StoryRowSkeleton(),
-          itemCount: _skeletonRows,
-          separatorBuilder: (_, _) => const Divider(endIndent: AppSpacing.lg, indent: AppSpacing.lg),
-        ),
+        SliverList.separated(itemBuilder: (_, _) => const StoryRowSkeleton(), itemCount: _skeletonRows, separatorBuilder: (_, _) => const Divider(endIndent: AppSpacing.lg, indent: AppSpacing.lg)),
       ];
     }
     if (clusters.isEmpty) {
@@ -57,23 +48,13 @@ class _CategoryFeedState extends State<CategoryFeed> with AutomaticKeepAliveClie
       ];
     }
     final heroIndex = clusters.take(_heroWindow).toList().indexWhere((cluster) => cluster.lead.imageUrl != null);
-    final rows = [
-      for (var index = 0; index < clusters.length; index++)
-        if (index != heroIndex) clusters[index],
-    ];
+    final rows = [for (var index = 0; index < clusters.length; index++) if (index != heroIndex) clusters[index]];
     final ordered = [if (heroIndex >= 0) clusters[heroIndex], ...rows];
     final rowOffset = ordered.length - rows.length;
     return [
-      if (heroIndex >= 0)
-        SliverToBoxAdapter(
-          child: HeroStory(cluster: clusters[heroIndex], onTap: () => widget.onOpen(ordered, 0)),
-        ),
+      if (heroIndex >= 0) SliverToBoxAdapter(child: HeroStory(cluster: clusters[heroIndex], onTap: () => widget.onOpen(ordered, 0))),
       const SliverToBoxAdapter(child: SectionLabel('Latest')),
-      SliverList.separated(
-        itemBuilder: (context, index) => StoryRow(cluster: rows[index], onBookmark: () => cubit.setBookmarked(rows[index].lead.link, !rows[index].lead.isBookmarked), onTap: () => widget.onOpen(ordered, rowOffset + index)),
-        itemCount: rows.length,
-        separatorBuilder: (_, _) => const Divider(endIndent: AppSpacing.lg, indent: AppSpacing.lg),
-      ),
+      SliverList.separated(itemBuilder: (context, index) => StoryRow(cluster: rows[index], onBookmark: () => cubit.setBookmarked(rows[index].lead.link, !rows[index].lead.isBookmarked), onTap: () => widget.onOpen(ordered, rowOffset + index)), itemCount: rows.length, separatorBuilder: (_, _) => const Divider(endIndent: AppSpacing.lg, indent: AppSpacing.lg)),
       const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xxxl)),
     ];
   }
@@ -93,9 +74,7 @@ class _CategoryFeedState extends State<CategoryFeed> with AutomaticKeepAliveClie
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
-            SliverToBoxAdapter(
-              child: UnreadFilterBar(onMarkAllRead: () => cubit.markCategoryRead(widget.category), onToggle: cubit.toggleUnreadOnly, showUnreadOnly: state.showUnreadOnly, unreadCount: state.unreadCount(widget.category)),
-            ),
+            SliverToBoxAdapter(child: UnreadFilterBar(onMarkAllRead: () => cubit.markCategoryRead(widget.category), onToggle: cubit.toggleUnreadOnly, showUnreadOnly: state.showUnreadOnly, unreadCount: state.unreadCount(widget.category))),
             ..._content(state, cubit),
           ],
         ),

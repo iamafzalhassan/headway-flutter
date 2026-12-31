@@ -44,15 +44,7 @@ class SettingsCubit extends Cubit<SettingsState> {
     final retentionDays = await _repository.retentionDays();
     if (isClosed) return;
     final failure = [sources, muteWords, retentionDays].map((result) => result.fold((failure) => failure, (_) => null)).nonNulls.firstOrNull;
-    emit(
-      state.copyWith(
-        errorMessage: failure?.message,
-        isLoading: false,
-        muteWords: muteWords.getOrElse(() => state.muteWords),
-        retentionDays: retentionDays.getOrElse(() => state.retentionDays),
-        sources: sources.getOrElse(() => state.sources),
-      ),
-    );
+    emit(state.copyWith(errorMessage: failure?.message, isLoading: false, muteWords: muteWords.getOrElse(() => state.muteWords), retentionDays: retentionDays.getOrElse(() => state.retentionDays), sources: sources.getOrElse(() => state.sources)));
   }
 
   Future<bool> _apply(Future<Either<Failure, Unit>> action, {bool sourcesChanged = false}) async {

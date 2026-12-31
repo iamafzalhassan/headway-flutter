@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
 extension SnackBars on BuildContext {
-  void showMessage(String message) => ScaffoldMessenger.of(this)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(message, maxLines: 2, overflow: TextOverflow.ellipsis)));
+  void showMessage(String message) => ScaffoldMessenger.of(this)..hideCurrentSnackBar()..showSnackBar(SnackBar(content: Text(message, maxLines: 2, overflow: TextOverflow.ellipsis)));
 }

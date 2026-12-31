@@ -10,11 +10,6 @@ class SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.xxl, AppSpacing.lg, AppSpacing.sm),
-    child: Text(
-      text.toUpperCase(),
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: context.text.labelSmall?.copyWith(color: context.colors.onSurface, fontWeight: FontWeight.w700),
-    ),
+    child: Text(text.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelSmall?.copyWith(color: context.colors.onSurface, fontWeight: FontWeight.w700)),
   );
 }
